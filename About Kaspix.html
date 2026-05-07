@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Kaspix — Leadership Team</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--fg-primary);
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .page-header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid rgba(199, 203, 209, 0.1);
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .page-header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      height: 28px;
+      opacity: 0.95;
+    }
+
+    .main-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 96px 32px 128px;
+    }
+
+    .page-title {
+      font-family: 'Karla', sans-serif;
+      font-size: 56px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--fg-primary);
+    }
+
+    .page-subtitle {
+      font-size: 20px;
+      color: var(--fg-muted);
+      max-width: 720px;
+      margin-bottom: 80px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .team-member {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .team-member:nth-child(1) { animation-delay: 0.05s; }
+    .team-member:nth-child(2) { animation-delay: 0.10s; }
+    .team-member:nth-child(3) { animation-delay: 0.15s; }
+    .team-member:nth-child(4) { animation-delay: 0.20s; }
+    .team-member:nth-child(5) { animation-delay: 0.25s; }
+    .team-member:nth-child(6) { animation-delay: 0.30s; }
+    .team-member:nth-child(7) { animation-delay: 0.35s; }
+
+    .portrait-container {
+      width: 200px;
+      height: 200px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      border: 2px solid rgba(199, 203, 209, 0.15);
+      transition: all 200ms cubic-bezier(0, 0, 0.2, 1);
+    }
+
+    .team-member:hover .portrait-container {
+      border-color: rgba(135, 0, 0, 0.4);
+      box-shadow: 0 0 24px rgba(135, 0, 0, 0.2);
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .member-name {
+      font-family: 'Karla', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+      color: var(--fg-primary);
+    }
+
+    .member-role {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-primary);
+      margin-bottom: 16px;
+    }
+
+    .member-bio {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--fg-secondary);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 64px 24px 96px;
+      }
+
+      .page-title {
+        font-size: 40px;
+      }
+
+      .page-subtitle {
+        font-size: 18px;
+        margin-bottom: 56px;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: 56px;
+        margin-top: 48px;
+      }
+
+      .portrait-container {
+        width: 180px;
+        height: 180px;
+      }
+
+      .member-name {
+        font-size: 22px;
+      }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-header-inner">
+      <img src="assets/kaspix-logo-white.png" alt="Kaspix" class="logo">
+    </div>
+  </header>
+
+  <main class="main-content">
+    <h1 class="page-title">About Kaspix</h1>
+    <p class="page-subtitle">
+      Building the future of physical AI infrastructure. Meet the team compiling intelligence into silicon.
+    </p>
+
+    <div class="team-grid">
+      <!-- 1. Andrés Valdivieso -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/andres-valdivieso.png" alt="Andrés Valdivieso" class="portrait">
+        </div>
+        <h2 class="member-name">Andrés Valdivieso</h2>
+        <p class="member-role">CEO</p>
+        <p class="member-bio">
+          Strategy and scale-up leader with a $2.5B track record in tech investments; former UN AI advisor and award-winning entrepreneur.
+        </p>
+      </div>
+
+      <!-- 2. Dr. Pablo Zegers -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/pablo-zegers.png" alt="Dr. Pablo Zegers" class="portrait">
+        </div>
+        <h2 class="member-name">Dr. Pablo Zegers</h2>
+        <p class="member-role">Chief AI</p>
+        <p class="member-bio">
+          Architect AI and machine learning expert with 20+ years of experience, former Dean of Engineering, and patented innovator.
+        </p>
+      </div>
+
+      <!-- 3. Will Allen -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/will-allen.png" alt="Will Allen" class="portrait">
+        </div>
+        <h2 class="member-name">Will Allen</h2>
+        <p class="member-role">Chief Innovation Officer</p>
+        <p class="member-bio">
+          Inventor and HP Fellow with 30+ years leading innovation in emerging computing, 3D printing, and AI hardware.
+        </p>
+      </div>
+
+      <!-- 4. Dr. Jorge Gomez -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/dr-jorge-gomez.png" alt="Dr. Jorge Gomez" class="portrait">
+        </div>
+        <h2 class="member-name">Dr. Jorge Gomez</h2>
+        <p class="member-role">Chief Systems Engineer</p>
+        <p class="member-bio">
+          Head of Frontier Hardware Expert in next-generation hardware and physical computing, former Meta researcher and chip design lead.
+        </p>
+      </div>
+
+      <!-- 5. Eduardo Izquierdo -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/eduardo-gomez.png" alt="Eduardo Izquierdo" class="portrait">
+        </div>
+        <h2 class="member-name">Eduardo Izquierdo</h2>
+        <p class="member-role">Chief Hardware Architect</p>
+        <p class="member-bio">
+          PhD in Mechanical Engineering, University of Michigan — focused on intelligent automotive assembly, design, and material innovation with General Motors, COMAU, and Jaguar Land Rover.
+        </p>
+      </div>
+
+      <!-- 6. Andy Pflaum -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/andy-pfalum.png" alt="Andy Pflaum" class="portrait">
+        </div>
+        <h2 class="member-name">Andy Pflaum</h2>
+        <p class="member-role">Chief Growth Officer</p>
+        <p class="member-bio">
+          Former ecosystem VP at Slack. Co-founder & CEO, Astro AI (acquired by Slack). VP GTM, Zimbra (acquired by VMware).
+        </p>
+      </div>
+
+      <!-- 7. Ian Bergman -->
+      <div class="team-member">
+        <div class="portrait-container">
+          <img src="team/ian-bergman.png" alt="Ian Bergman" class="portrait">
+        </div>
+        <h2 class="member-name">Ian Bergman</h2>
+        <p class="member-role">Advisor</p>
+        <p class="member-bio">
+          Seasoned innovation leader with 20+ years scaling frontier tech and startup ecosystems across Microsoft, VC, and Alchemist.
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

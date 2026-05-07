@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Kaspix — Physical AI Infrastructure</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Karla'; src: url('fonts/Karla-Light.ttf') format('truetype'); font-weight: 300; }
+@font-face { font-family: 'Karla'; src: url('fonts/Karla-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Karla'; src: url('fonts/Karla-Medium.ttf') format('truetype'); font-weight: 500; }
+@font-face { font-family: 'Karla'; src: url('fonts/Karla-SemiBold.ttf') format('truetype'); font-weight: 600; }
+@font-face { font-family: 'Karla'; src: url('fonts/Karla-Bold.ttf') format('truetype'); font-weight: 700; }
+@font-face { font-family: 'Karla'; src: url('fonts/Karla-ExtraBold.ttf') format('truetype'); font-weight: 800; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { background: #0E0E10; color: #F5F7FA; font-family: 'Open Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(135,0,0,0.4); color: #F5F7FA; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0E0E10; }
+::-webkit-scrollbar-thumb { background: #2A2C31; border-radius: 3px; }
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s cubic-bezier(0,0,0.2,1), transform 0.5s cubic-bezier(0,0,0.2,1); }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* section grid texture */
+.grid-texture {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(199,203,209,0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(199,203,209,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+</style>
+</head>
+<body>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+// ── Scroll reveal hook ─────────────────────────────────────────
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+// ── NAV ────────────────────────────────────────────────────────
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const links = [
+    { label: 'Home', href: 'index.html', active: false },
+    { label: 'About Kaspix', href: 'about.html', active: true },
+  ];
+
+  return (
+    <header style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
+      background: scrolled ? 'rgba(14,14,16,0.94)' : 'transparent',
+      backdropFilter: scrolled ? 'blur(14px)' : 'none',
+      borderBottom: scrolled ? '1px solid rgba(199,203,209,0.07)' : '1px solid transparent',
+      transition: 'all 220ms cubic-bezier(0,0,0.2,1)',
+    }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 40px', height: 68, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <a href="index.html" style={{ textDecoration: 'none' }}>
+          <img src="assets/kaspix-logo-white.png" alt="Kaspix" style={{ height: 26, display: 'block' }} />
+        </a>
+        <nav style={{ display: 'flex', gap: 36, alignItems: 'center' }}>
+          {links.map(l => (
+            <a key={l.label} href={l.href} style={{ 
+              fontFamily: "'Open Sans',sans-serif", 
+              fontSize: 14, 
+              fontWeight: 600, 
+              color: l.active ? '#F5F7FA' : '#666A73', 
+              textDecoration: 'none', 
+              letterSpacing: '0.01em', 
+              transition: 'color 150ms',
+              position: 'relative',
+              paddingBottom: '2px',
+              borderBottom: l.active ? '1px solid #870000' : 'none'
+            }}
+              onMouseEnter={e => { if (!l.active) e.target.style.color='#F5F7FA'; }}
+              onMouseLeave={e => { if (!l.active) e.target.style.color='#666A73'; }}
+            >{l.label}</a>
+          ))}
+        </nav>
+        <button style={{ fontFamily: "'Karla',sans-serif", fontWeight: 700, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', background: '#870000', color: '#F5F7FA', border: 'none', borderRadius: 3, padding: '10px 22px', cursor: 'pointer', transition: 'background 150ms' }}
+          onMouseEnter={e => e.target.style.background='#A30000'}
+          onMouseLeave={e => e.target.style.background='#870000'}
+        >Request Access</button>
+      </div>
+    </header>
+  );
+}
+
+// ── HERO ───────────────────────────────────────────────────────
+function Hero() {
+  return (
+    <section style={{
+      minHeight: '65vh', background: '#0E0E10',
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      position: 'relative', overflow: 'hidden',
+      borderBottom: '1px solid rgba(199,203,209,0.06)',
+    }}>
+      {/* Brand top line */}
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #870000 0%, #870000 45%, transparent 100%)', zIndex: 10 }} />
+
+      {/* Subtle grid */}
+      <div style={{
+        position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.025,
+        backgroundImage: 'linear-gradient(rgba(199,203,209,1) 1px, transparent 1px), linear-gradient(90deg, rgba(199,203,209,1) 1px, transparent 1px)',
+        backgroundSize: '48px 48px',
+      }} />
+
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '140px 40px 80px', textAlign: 'center', position: 'relative' }}>
+        {/* Eyebrow */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 28 }}>
+          <div style={{ width: 20, height: 1, background: '#870000', flexShrink: 0 }} />
+          <span style={{ fontFamily: "'Open Sans',sans-serif", fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.18em', color: '#870000' }}>About Kaspix</span>
+          <div style={{ width: 20, height: 1, background: '#870000', flexShrink: 0 }} />
+        </div>
+
+        {/* Headline */}
+        <h1 style={{
+          fontFamily: "'Karla',sans-serif", fontWeight: 800,
+          fontSize: 'clamp(40px, 5vw, 72px)',
+          lineHeight: 1.05, letterSpacing: '-0.03em',
+          color: '#F5F7FA', marginBottom: 24, textWrap: 'pretty',
+        }}>
+          The team building<br />physical AI infrastructure.
+        </h1>
+
+        {/* Sub */}
+        <p style={{
+          fontFamily: "'Open Sans',sans-serif", fontSize: 17,
+          color: '#666A73', lineHeight: 1.75, maxWidth: 720, margin: '0 auto',
+        }}>
+          Spanning AI, hardware, physics, materials, manufacturing, and global ecosystem building — compiled into a single mission.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+// ── TEAM SECTION ───────────────────────────────────────────────
+function TeamSection() {
+  const team = [
+    {
+      name: "Andrés Valdivieso",
+      title: "CEO",
+      bio: "Strategy and scale-up leader with a $2.5B track record in tech investments; former UN AI advisor and award-winning entrepreneur.",
+      image: "team/andres-valdivieso.png"
+    },
+    {
+      name: "Dr. Pablo Zegers",
+      title: "Chief AI Architect",
+      bio: "AI and machine learning expert with 20+ years of experience; former Dean of Engineering, and patented innovator.",
+      image: "team/pablo-zegers.png"
+    },
+    {
+      name: "Will Allen",
+      title: "Chief Innovation Officer",
+      bio: "Inventor and HP Fellow with 30+ years leading innovation in emerging computing, 3D printing, and AI hardware",
+      image: "team/will-allen.png"
+    },
+    {
+      name: "Dr. Jorge Gomez",
+      title: "Chief Systems Engineer",
+      bio: "Head of Frontier Hardware Expert in next-generation hardware and physical computing, former Meta researcher and chip design lead.",
+      image: "team/dr-jorge-gomez.png"
+    },
+    {
+      name: "Eduardo Izquierdo",
+      title: "Chief Hardware Architect",
+      bio: "PhD in Mechanical Engineering University of Michigan - focus on intelligent automotive assembly, design, and material innovation with General Motors, COMAU, and",
+      image: "team/eduardo-gomez.png"
+    },
+    {
+      name: "Andy Pflaum",
+      title: "Chief Growth Officer",
+      bio: "Former ecosystem VP at Slack. Co-founder & CEO, Astro AI (acquired by Slack). VP GTM, Zimbra (acquired by VMware).",
+      image: "team/andy-pfalum.png"
+    },
+    {
+      name: "Ian Bergman",
+      title: "Advisor",
+      bio: "CEO Seasoned innovation leader with 20+ years scaling frontier tech and startup ecosystems across Microsoft, VC, and Alchemist.",
+      image: "team/ian-bergman.png"
+    },
+  ];
+
+  return (
+    <section style={{ background: '#0E0E10', padding: '100px 0 120px', position: 'relative' }}>
+      <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 40px' }}>
+        {/* Team grid */}
+        <div className="reveal" style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          gap: '56px 40px',
+        }}>
+          {team.map((member, idx) => (
+            <div 
+              key={idx} 
+              style={{ 
+                gridColumn: idx >= 4 ? 'auto' : 'auto',
+                opacity: 0,
+                animation: `fadeIn 0.6s ease-out forwards ${0.08 * idx}s`
+              }}
+            >
+              {/* Portrait */}
+              <div style={{
+                width: '100%',
+                aspectRatio: '1',
+                marginBottom: 20,
+                borderRadius: '50%',
+                overflow: 'hidden',
+                background: '#1A1B1F',
+                border: '1px solid rgba(199,203,209,0.1)',
+                transition: 'all 220ms cubic-bezier(0,0,0.2,1)',
+                cursor: 'default',
+              }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.borderColor = 'rgba(135,0,0,0.4)';
+                  e.currentTarget.style.boxShadow = '0 0 32px rgba(135,0,0,0.2)';
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.borderColor = 'rgba(199,203,209,0.1)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
+                <img 
+                  src={member.image} 
+                  alt={member.name}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    display: 'block',
+                  }}
+                />
+              </div>
+
+              {/* Info */}
+              <div style={{ textAlign: 'center' }}>
+                <h3 style={{
+                  fontFamily: "'Karla',sans-serif",
+                  fontWeight: 700,
+                  fontSize: 20,
+                  letterSpacing: '-0.01em',
+                  color: '#F5F7FA',
+                  marginBottom: 6,
+                }}>{member.name}</h3>
+
+                <div style={{
+                  fontFamily: "'Open Sans',sans-serif",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.1em',
+                  color: '#870000',
+                  marginBottom: 14,
+                }}>{member.title}</div>
+
+                <p style={{
+                  fontFamily: "'Open Sans',sans-serif",
+                  fontSize: 13,
+                  lineHeight: 1.65,
+                  color: '#666A73',
+                }}>{member.bio}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Center the bottom row of 3 */}
+        <style>{`
+          @media (min-width: 1024px) {
+            .reveal > div:nth-child(5) {
+              grid-column: 1 / 2;
+            }
+            .reveal > div:nth-child(6) {
+              grid-column: 2 / 3;
+            }
+            .reveal > div:nth-child(7) {
+              grid-column: 3 / 4;
+            }
+          }
+
+          @keyframes fadeIn {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          @media (max-width: 1023px) {
+            .reveal {
+              grid-template-columns: repeat(2, 1fr) !important;
+            }
+          }
+
+          @media (max-width: 640px) {
+            .reveal {
+              grid-template-columns: 1fr !important;
+              gap: 48px !important;
+            }
+          }
+        `}</style>
+      </div>
+    </section>
+  );
+}
+
+// ── FOOTER ─────────────────────────────────────────────────────
+function Footer() {
+  const cols = {
+    Technology: ['How It Works', 'Compiler', 'Hardware', 'Certification'],
+    Applications: ['Industrial', 'Battery Systems', 'Defense', 'Health'],
+    Company: ['About', 'Careers', 'News', 'Contact'],
+    Resources: ['Documentation', 'Research', 'Partners', 'Security'],
+  };
+
+  return (
+    <footer style={{ background: '#0E0E10', borderTop: '1px solid rgba(199,203,209,0.06)' }}>
+      {/* Footer statement band */}
+      <div style={{ borderBottom: '1px solid rgba(199,203,209,0.06)', padding: '64px 40px' }}>
+        <div style={{ maxWidth: 1280, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 48 }}>
+          <p style={{ fontFamily: "'Karla',sans-serif", fontWeight: 700, fontSize: 'clamp(20px, 2.5vw, 32px)', color: '#F5F7FA', lineHeight: 1.25, maxWidth: 600, letterSpacing: '-0.01em', textWrap: 'pretty' }}>
+            Not just a new chip concept.<br />
+            <span style={{ color: '#666A73' }}>A new path from model to physical deployment.</span>
+          </p>
+          <button style={{ flexShrink: 0, fontFamily: "'Karla',sans-serif", fontWeight: 700, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', background: '#870000', color: '#F5F7FA', border: 'none', borderRadius: 3, padding: '14px 30px', cursor: 'pointer', transition: 'background 150ms', boxShadow: '0 0 24px rgba(135,0,0,0.25)' }}
+            onMouseEnter={e => e.target.style.background='#A30000'}
+            onMouseLeave={e => e.target.style.background='#870000'}
+          >Request Access</button>
+        </div>
+      </div>
+
+      {/* Links grid */}
+      <div style={{ padding: '56px 40px 40px' }}>
+        <div style={{ maxWidth: 1280, margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr 1fr', gap: 48, marginBottom: 56 }}>
+            <div>
+              <img src="assets/kaspix-logo-white.png" alt="Kaspix" style={{ height: 22, marginBottom: 18, display: 'block' }} />
+              <p style={{ fontFamily: "'Open Sans',sans-serif", fontSize: 13, color: '#666A73', lineHeight: 1.7, maxWidth: 220 }}>Physical AI infrastructure. Intelligence compiled into the physical world.</p>
+            </div>
+            {Object.entries(cols).map(([group, items]) => (
+              <div key={group}>
+                <div style={{ fontFamily: "'Open Sans',sans-serif", fontSize: 10, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#666A73', marginBottom: 16 }}>{group}</div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {items.map(item => (
+                    <a key={item} href="#" style={{ fontFamily: "'Open Sans',sans-serif", fontSize: 13, color: '#666A73', textDecoration: 'none', transition: 'color 150ms' }}
+                      onMouseEnter={e => e.target.style.color='#C7CBD1'}
+                      onMouseLeave={e => e.target.style.color='#666A73'}
+                    >{item}</a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ borderTop: '1px solid rgba(199,203,209,0.07)', paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontFamily: "'Open Sans',sans-serif", fontSize: 12, color: '#666A73' }}>© 2026 Kaspix, Inc. All rights reserved.</span>
+            <div style={{ display: 'flex', gap: 24 }}>
+              {['Privacy', 'Terms', 'Security'].map(item => (
+                <a key={item} href="#" style={{ fontFamily: "'Open Sans',sans-serif", fontSize: 12, color: '#666A73', textDecoration: 'none', transition: 'color 150ms' }}
+                  onMouseEnter={e => e.target.style.color='#C7CBD1'}
+                  onMouseLeave={e => e.target.style.color='#666A73'}
+                >{item}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ── APP ────────────────────────────────────────────────────────
+function App() {
+  useReveal();
+
+  return (
+    <>
+      <Nav />
+      <Hero />
+      <TeamSection />
+      <Footer />
+    </>
+  );
+}
+
+// ── RENDER ─────────────────────────────────────────────────────
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
